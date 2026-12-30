@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+<meta name="viewport" content="width=1180, viewport-fit=cover" />
+  <meta name="theme-color" content="#f48fb1" />
+  <title>Мирослава — моя улюблена випадковість</title>
+
+  <!-- Favicon (локальний пріоритет + inline SVG fallback без битих запитів) -->
+  <link rel="icon" type="image/png" href="./img/favicon.png" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff85b3'/%3E%3Cstop offset='100%25' stop-color='%23b5175d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M32 51.5S11 38.2 11 23.6C11 16.9 16.2 12 22.5 12c3.9 0 7.4 1.9 9.5 4.9C34.1 13.9 37.6 12 41.5 12 47.8 12 53 16.9 53 23.6 53 38.2 32 51.5 32 51.5z'/%3E%3C/svg%3E"
+  />
+
+  <!-- Шрифти -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Стилі -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <!-- Кастомний курсор (лише для пристроїв з hover + pointer: fine) -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader" aria-label="Завантаження сайту">
+    <div class="preloader__petals" id="preloaderPetals" aria-hidden="true"></div>
+    <div class="preloader__content">
+      <div class="preloader__heart-wrap" aria-hidden="true">
+        <svg class="preloader__heart" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="preHeartGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="45%" stop-color="#ffd1e3" />
+              <stop offset="100%" stop-color="#e4b863" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M32 54C32 54 9 39.2 9 22.8C9 15.1 15 9.5 22.2 9.5C26.7 9.5 30.2 11.7 32 14.8C33.8 11.7 37.3 9.5 41.8 9.5C49 9.5 55 15.1 55 22.8C55 39.2 32 54 32 54Z"
+            fill="url(#preHeartGrad)"
+          />
+        </svg>
+      </div>
+      <p class="preloader__text">Готую дещо особливе для тебе...</p>
+    </div>
+  </div>
+
+  <!-- Фіксована мінімалістична панель: музика + навігація -->
+  <header class="topbar" aria-label="Панель керування">
+    <a href="#hero" class="topbar__brand" aria-label="На початок">
+      <span class="topbar__gold-dot" aria-hidden="true"></span>
+      <span>Для Мирослави</span>
+    </a>
+
+    <div class="topbar__actions">
+      <button
+        id="musicToggle"
+        class="music-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Увімкнути або вимкнути фонову музику"
+      >
+        <span class="music-btn__bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="music-btn__label" id="musicLabel">Музика: вимк.</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="smooth-content">
+    <!-- 5. HERO SECTION -->
+    <section id="hero" class="hero section" aria-labelledby="heroTitle">
+      <div class="hero__bg-photo" aria-hidden="true"></div>
+      <div class="hero__gradient" aria-hidden="true"></div>
+      <div class="hero__ambient" id="heroAmbient" aria-hidden="true"></div>
+
+      <div class="hero__ornament hero__ornament--top" aria-hidden="true">
+        <svg viewBox="0 0 240 44" fill="none">
+          <path d="M10 22H92M148 22H230" stroke="url(#goldLine)" stroke-width="1" stroke-linecap="round" />
+          <path
+            d="M120 7L125 17L135 22L125 27L120 37L115 27L105 22L115 17L120 7Z"
+            fill="url(#goldLine)"
+          />
+          <defs>
+            <linearGradient id="goldLine" x1="10" y1="22" x2="230" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e4b863" stop-opacity="0" />
+              <stop offset="50%" stop-color="#f3d697" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#e4b863" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="hero__inner">
+        <p class="hero__eyebrow gsap-hero">Мирославо, ти — моя улюблена випадковість</p>
+        <h1 id="heroTitle" class="hero__title gsap-hero">Я дещо для тебе підготував...</h1>
+        <p class="hero__subtitle gsap-hero">Маленька сторінка під настрій «Моделі»</p>
+        <div class="hero__cta-wrap gsap-hero">
+          <a href="#gallery" id="openSecretBtn" class="btn-luxury">
+            <span>Відкрити мою маленьку таємницю ♡</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <span>Гортай вниз</span>
+        <i class="scroll-line"></i>
+      </div>
+    </section>
+
+    <!-- 6. РОЗДІЛ З ФОТОГРАФІЯМИ -->
+    <section id="gallery" class="gallery-section section" aria-labelledby="galleryTitle">
+      <div class="section-glow section-glow--left" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">01 / Миті</span>
+          <h2 id="galleryTitle" class="section-title">Трохи краси в одному місці...</h2>
+          <p class="section-subtitle">Деякі моменти просто хочеться зберегти</p>
+        </header>
+
+        <div class="polaroid-stage" id="polaroidStage">
+          <figure class="polaroid polaroid--side polaroid--1" data-photo-index="0" tabindex="0" role="button" aria-label="Відкрити фотографію 1 на весь екран">
+            <div class="polaroid__frame">
+              <img src="img/photo_2026-12-31_00-54-02.jpg" alt="Фотографія Мирослави 1" loading="lazy" />
+            </div>
+            <figcaption class="polaroid__caption">Момент I</figcaption>
+          </figure>
+
+          <figure class="polaroid polaroid--side polaroid--2" data-photo-index="1" tabindex="0" role="button" aria-label="Відкрити фотографію 2 на весь екран">
+            <div class="polaroid__frame">
+              <img src="img/photo_2026-12-31_00-54-11.jpg" alt="Фотографія Мирослави 2" loading="lazy" />
+            </div>
+            <figcaption class="polaroid__caption">Момент II</figcaption>
+          </figure>
+
+          <figure class="polaroid polaroid--center polaroid--3" data-photo-index="2" tabindex="0" role="button" aria-label="Відкрити центральну фотографію 3 на весь екран">
+            <div class="polaroid__frame">
+              <img src="img/photo_2026-12-31_00-54-13.jpg" alt="Центральна фотографія Мирослави 3" loading="lazy" />
+            </div>
+            <figcaption class="polaroid__caption">Головний кадр</figcaption>
+          </figure>
+
+          <figure class="polaroid polaroid--side polaroid--4" data-photo-index="3" tabindex="0" role="button" aria-label="Відкрити фотографію 4 на весь екран">
+            <div class="polaroid__frame">
+              <img src="img/photo_2026-12-31_00-54-15.jpg" alt="Фотографія Мирослави 4" loading="lazy" />
+            </div>
+            <figcaption class="polaroid__caption">Момент IV</figcaption>
+          </figure>
+
+          <figure class="polaroid polaroid--side polaroid--5" data-photo-index="4" tabindex="0" role="button" aria-label="Відкрити фотографію 5 на весь екран">
+            <div class="polaroid__frame">
+              <img src="img/photo_2026-12-31_00-54-17.jpg" alt="Фотографія Мирослави 5" loading="lazy" />
+            </div>
+            <figcaption class="polaroid__caption">Момент V</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. РОЗДІЛ «5 ПРИЧИН, ЧОМУ ТИ ОСОБЛИВА» -->
+    <section id="reasons" class="reasons-section section" aria-labelledby="reasonsTitle">
+      <div class="section-glow section-glow--right" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">02 / Деталі</span>
+          <h2 id="reasonsTitle" class="section-title">5 причин, чому ти особлива</h2>
+          <p class="section-subtitle">Натисни на картку, щоб відкрити</p>
+        </header>
+
+        <div class="reasons-grid" id="reasonsGrid">
+          <article class="reason-card reason-card--1" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-card__top">
+              <span class="reason-card__num">01</span>
+              <div class="reason-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M8.5 14.5C9.5 16.2 10.7 17 12 17C13.3 17 14.5 16.2 15.5 14.5" stroke-linecap="round" />
+                  <circle cx="9.2" cy="10" r="1.1" fill="currentColor" stroke="none" />
+                  <circle cx="14.8" cy="10" r="1.1" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="reason-card__title">Твоя посмішка.</h3>
+            <p class="reason-card__hint">Натисни, щоб розкрити</p>
+            <div class="reason-card__panel">
+              <p class="reason-card__body">
+                Коли ти посміхаєшся, одразу стає якось простіше й веселіше.
+              </p>
+            </div>
+          </article>
+
+          <article class="reason-card reason-card--2" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-card__top">
+              <span class="reason-card__num">02</span>
+              <div class="reason-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 2.8L14.6 9.4L21.2 12L14.6 14.6L12 21.2L9.4 14.6L2.8 12L9.4 9.4L12 2.8Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="reason-card__title">Твоя особлива енергетика.</h3>
+            <p class="reason-card__hint">Натисни, щоб розкрити</p>
+            <div class="reason-card__panel">
+              <p class="reason-card__body">
+                З тобою завжди легко — і твоє русяве волосся та глибокі блакитні очі точно запам’ятовуються.
+              </p>
+            </div>
+          </article>
+
+          <article class="reason-card reason-card--3" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-card__top">
+              <span class="reason-card__num">03</span>
+              <div class="reason-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 3L19 7.2V12.5C19 17.1 16 20.4 12 21.5C8 20.4 5 17.1 5 12.5V7.2L12 3Z" stroke-linejoin="round" />
+                  <path d="M9.5 12.2L11.3 14L14.8 10.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="reason-card__title">Твій характер.</h3>
+            <p class="reason-card__hint">Натисни, щоб розкрити</p>
+            <div class="reason-card__panel">
+              <p class="reason-card__body">
+                Ти справжня, без зайвих понтів, і з тобою цікаво поговорити.
+              </p>
+            </div>
+          </article>
+
+          <article class="reason-card reason-card--4" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-card__top">
+              <span class="reason-card__num">04</span>
+              <div class="reason-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 4V7M12 17V20M4 12H7M17 12H20M6.3 6.3L8.4 8.4M15.6 15.6L17.7 17.7M17.7 6.3L15.6 8.4M8.4 15.6L6.3 17.7" stroke-linecap="round" />
+                  <circle cx="12" cy="12" r="3.4" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="reason-card__title">Те, як ти вмієш піднімати настрій.</h3>
+            <p class="reason-card__hint">Натисни, щоб розкрити</p>
+            <div class="reason-card__panel">
+              <p class="reason-card__body">
+                Навіть одне повідомлення або згадка «Моделі» часто витягує зі скучного дня.
+              </p>
+            </div>
+          </article>
+
+          <article class="reason-card reason-card--5" tabindex="0" role="button" aria-expanded="false">
+            <div class="reason-card__top">
+              <span class="reason-card__num">05</span>
+              <div class="reason-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 20.5C12 20.5 3.8 15.1 3.8 9.2C3.8 6.4 6 4.3 8.6 4.3C10.3 4.3 11.4 5.2 12 6.4C12.6 5.2 13.7 4.3 15.4 4.3C18 4.3 20.2 6.4 20.2 9.2C20.2 15.1 12 20.5 12 20.5Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="reason-card__title">Просто те, що ти — це ти.</h3>
+            <p class="reason-card__hint">Натисни, щоб розкрити</p>
+            <div class="reason-card__panel">
+              <p class="reason-card__body">
+                Нічого зайвого не треба вигадувати — ти просто класна.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ІНТЕРАКТИВНИЙ КОНВЕРТ -->
+    <section id="envelope" class="envelope-section section" aria-labelledby="envelopeTitle">
+      <div class="container envelope-container">
+        <header class="section-header">
+          <span class="section-kicker">03 / Послання</span>
+          <h2 id="envelopeTitle" class="section-title">Для тебе є дещо, що я хотів сказати...</h2>
+          <p class="section-subtitle">Натисни на конверт або кнопку нижче</p>
+        </header>
+
+        <div class="envelope-stage">
+          <div class="envelope" id="loveEnvelope" role="button" tabindex="0" aria-expanded="false" aria-label="Відкрити лист у конверті">
+            <div class="envelope__back"></div>
+
+            <!-- Лист, що виїжджає та розкривається -->
+            <article class="letter" id="envelopeLetter" aria-live="polite">
+              <div class="letter__paper">
+                <p class="letter__salutation">Привіт, Мирославо,</p>
+                <p class="letter__text">
+                  Я не знаю, що буде далі, але знаю одне: мені дуже подобається дізнаватися тебе, спілкуватися з тобою і бачити твою посмішку.<br /><br />
+                  Я створив цей маленький куточок під настрій «Моделі», щоб нагадати тобі, наскільки ти особлива.<br /><br />
+                  Сподіваюся, цей маленький сюрприз подарує тобі посмішку.
+                </p>
+                <p class="letter__sign">З теплом ♡</p>
+              </div>
+            </article>
+
+            <div class="envelope__front"></div>
+            <div class="envelope__flap"></div>
+            <div class="envelope__seal" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16 27.5S5.5 20.5 5.5 12.6C5.5 9.1 8.2 6.5 11.5 6.5C13.5 6.5 15.1 7.5 16 9C16.9 7.5 18.5 6.5 20.5 6.5C23.8 6.5 26.5 9.1 26.5 12.6C26.5 20.5 16 27.5 16 27.5Z" />
+              </svg>
+            </div>
+          </div>
+
+          <button id="toggleEnvelopeBtn" class="btn-soft" type="button">
+            Відкрити конверт
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. РОМАНТИЧНА ІНТЕРАКТИВНА СЕКЦІЯ -->
+    <section id="phrases" class="phrases-section section" aria-labelledby="phrasesTitle">
+      <div class="container phrases-container">
+        <span class="section-kicker">04 / Думки вголос</span>
+        <h2 id="phrasesTitle" class="phrases-title">Знаєш, що найцікавіше?</h2>
+
+        <div class="phrase-card" aria-live="polite">
+          <div class="phrase-dots" id="phraseDots" aria-hidden="true">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p id="phraseDisplay" class="phrase-display">
+            Натисни кнопку нижче, щоб відкрити першу думку.
+          </p>
+        </div>
+
+        <button id="nextPhraseBtn" class="btn-luxury" type="button">
+          <span>Натисни, щоб дізнатися ♡</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 10. ГРАНДІОЗНИЙ ФІНАЛ -->
+    <section id="finale" class="finale-section section" aria-labelledby="finaleTitle">
+      <div class="finale__gradient" aria-hidden="true"></div>
+      <div class="finale__ambient" id="finaleAmbient" aria-hidden="true"></div>
+
+      <div class="finale__inner">
+        <div class="finale__heart-wrap" aria-hidden="true">
+          <div class="finale__halo"></div>
+          <svg class="finale__heart" viewBox="0 0 120 120" fill="none">
+            <defs>
+              <linearGradient id="finalHeartGrad" x1="16" y1="14" x2="104" y2="106" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff0f6" />
+                <stop offset="48%" stop-color="#ff7eb3" />
+                <stop offset="100%" stop-color="#e4b863" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M60 103C60 103 16 74.5 16 43.2C16 28.4 27.6 17.5 41.6 17.5C50.2 17.5 56.8 21.8 60 27.8C63.2 21.8 69.8 17.5 78.4 17.5C92.4 17.5 104 28.4 104 43.2C104 74.5 60 103 60 103Z"
+              fill="url(#finalHeartGrad)"
+            />
+          </svg>
+        </div>
+
+        <h2 id="finaleTitle" class="finale__title">І це ще не вся історія...</h2>
+        <p class="finale__subtitle">Можливо, найкрасивіші моменти ще попереду?</p>
+
+        <button id="finaleBtn" class="btn-luxury btn-luxury--light" type="button">
+          <span>Далі буде... ♡</span>
+        </button>
+
+        <p id="finaleNote" class="finale__note" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Повноекранний переглядач фотографій (Lightbox) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд фотографії" hidden>
+    <button id="lightboxClose" class="lightbox__close" type="button" aria-label="Закрити перегляд">✕</button>
+    <button id="lightboxPrev" class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Попереднє фото">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button id="lightboxNext" class="lightbox__nav lightbox__nav--next" type="button" aria-label="Наступне фото">›</button>
+  </div>
+</body>
+</html>
